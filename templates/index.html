@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashwin SJ | Portfolio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+    <!-- 🔹 Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo"> Ashwin SJ</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+                
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+    <span class="hamburger"></span>
+</button>
+
+            
+        </div>
+    </nav>
+
+    <!-- 🔹 Flash Messages -->
+    <div id="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <header class="header">
+    <div class="header-overlay">
+        <img src="{{ url_for('static', filename='assets/profile.jpg') }}" alt="Ashwin SJ" class="profile-pic">
+        <h1>Hi, I'm Ashwin</h1>
+        <p class="tagline">AI & Data Science Student | Passionate Web Developer & Data Analyst</p>
+<div class="quote-box">
+    <div class="quote-container">
+        <p class="sub-quote">Turning data into meaningful insights and designs that inspire.</p>
+    </div>
+</div>
+
+
+    
+    
+
+        <div class="social-links">
+            <a href="{{ linkedin_url }}" target="_blank" class="linkedin"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="{{ github_url }}" target="_blank" class="github"><i class="fab fa-github"></i> GitHub</a>
+            <a href="{{ url_for('download_cv') }}" class="cv"><i class="fas fa-download"></i> Download CV</a>
+            <a href="{{ url_for('static', filename='assets/Ashwin_CV.pdf') }}" target="_blank" class="cv"><i class="fas fa-file-alt"></i> View Resume</a>
+        </div>
+    </div>
+</header>
+
+
+    <section class="about" id="about">
+        <h2>About Me</h2>
+        <div class="content-box">
+            <p>
+                Hello! I’m <strong>Ashwin SJ</strong>, a B.Tech student in Artificial Intelligence and Data Science at <strong>Rajalakshmi Institute of Technology</strong>. I’m passionate about web development, data analysis, and data visualization, focusing on creating modern and interactive applications using Python, Flask, and front-end technologies.
+            </p>
+            <p>
+                I love exploring how data can drive meaningful insights and enhance user experiences. My goal is to combine analytical thinking with creativity to design smart, data-driven web solutions that are simple, efficient, and visually engaging.
+            </p>
+        </div>
+    </section>
+
+<section class="skills" id="skills">
+  <h2>Technical & Soft Skills</h2>
+
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <i class="fas fa-code"></i>
+      <h3>Programming</h3>
+      <p>Python, C</p>
+    </div>
+
+    <div class="skill-card">
+      <i class="fas fa-globe"></i>
+      <h3>Web Development</h3>
+      <p>HTML, CSS, JavaScript, Flask</p>
+    </div>
+
+    <div class="skill-card">
+      <i class="fas fa-database"></i>
+      <h3>Data Analysis</h3>
+      <p>Pandas, NumPy, SQL, Excel</p>
+    </div>
+
+    <div class="skill-card">
+      <i class="fas fa-chart-pie"></i>
+      <h3>Data Visualization</h3>
+      <p>Power BI, Tableau, Matplotlib, Seaborn</p>
+    </div>
+
+    <div class="skill-card">
+      <i class="fas fa-brain"></i>
+      <h3>Machine Learning</h3>
+      <p>Scikit-learn, TensorFlow (Basics)</p>
+    </div>
+
+    <div class="skill-card">
+      <i class="fas fa-user-friends"></i>
+      <h3>Soft Skills</h3>
+      <p>Problem Solving, Teamwork, Communication</p>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+    <section class="education" id="education">
+        <h2>Education</h2>
+        <div class="edu-grid">
+            <div class="edu-card">
+                <h3>B.Tech in AI & Data Science</h3>
+                <p><strong>Rajalakshmi Institute of Technology,chennai.</strong></p>
+                <p>2023–2027</p>
+                <p><strong>CGPA:</strong> 8.2</p>
+            </div>
+            <div class="edu-card">
+                <h3>Higher Secondary School (HSC)</h3>
+                <p><strong>Little Flower Matric Hr.Sec School Pushpagiri,Choozhal k.k Dist.</strong></p>
+                <p>Graduated: 2023</p>
+                <p><strong>Percentage:</strong> 93%</p>
+            </div>
+             <div class="edu-card">
+                <h3>Secondary School Leaving Certificate (SSLC)</h3>
+                <p><strong>Little Flower Matric Hr.Sec School Pushpagiri,Choozhal k.k Dist.</strong></p>
+                <p>Graduated: 2021</p>
+                <p><strong>Percentage:</strong> Not Specified</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+    <h2>Projects</h2>
+
+    <div class="project-grid">
+        <!-- Project 1 -->
+        <div class="project-card">
+            <img src="{{ url_for('static', filename='assets/project1.jpg') }}" alt="Health Checker Web App">
+            <h3>🧠 Health Checker Web App</h3>
+            <p>A web app to check health parameters like Blood Pressure, BMI, and Heart Rate, giving personalized tips and colorful results. Built with Flask, Python, HTML, CSS, and hosted on Render.</p>
+            <ul class="project-points">
+                <li>🩺 Predicts health status (High, Normal, Low)</li>
+                <li>💡 Shows results with tips and highlights user info</li>
+                <li>🔒 Secure login, dashboard, and logout features</li>
+            </ul>
+            <a href="{{ project1_url }}" target="_blank" class="btn">View Project <i class="fas fa-external-link-alt"></i></a>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card">
+            <img src="{{ url_for('static', filename='assets/project2.jpg') }}" alt="Exam Seating Arrangement System">
+            <h3>💺 Exam Seating Arrangement System</h3>
+            <p>An automated ML-based system to efficiently arrange students in exam halls. Built with Python and Flask.</p>
+            <ul class="project-points">
+                <li>📌 Fair seating allocation</li>
+                <li>💻 Simple and responsive interface for admins</li>
+                <li>🚀 Developed using Python scripting and Flask</li>
+            </ul>
+            <a href="{{ project2_url }}" target="_blank" class="btn">View Project <i class="fas fa-external-link-alt"></i></a>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card">
+            <img src="{{ url_for('static', filename='assets/project3.jpg') }}" alt="Crop Recommendation System">
+            <h3>🌾 Crop Recommendation System</h3>
+            <p>A smart ML-based web app that suggests the best crop to grow using soil, weather, and nutrient data. Built with Flask, Python, Scikit-learn, HTML, CSS, and hosted on Render.</p>
+            <ul class="project-points">
+                <li>🌱 Predicts ideal crop for given conditions</li>
+                <li>💻 Simple and responsive web UI</li>
+                <li>🚀 Deployed using Render</li>
+            </ul>
+            <a href="{{ project3_url }}" target="_blank" class="btn">View Project <i class="fas fa-external-link-alt"></i></a>
+        </div>
+    </div>
+</section>
+
+
+
+
+    <section id="certifications">
+    <h2>Certifications</h2>
+    <div class="cert-container">
+        <div class="cert-card">
+            <h3>Artificial Intelligence - Accenture</h3>
+            <p>Completed an AI course with hands-on projects, focusing on machine learning, neural networks, and practical applications in industry.</p>
+            <a href="https://www.futurelearn.com/certificates/rd7xkje" target="_blank" class="btn">View Certificate</a>
+        </div>
+        <div class="cert-card">
+            <h3>MongoDB Basics</h3>
+            <p>Learned MongoDB fundamentals, including CRUD operations, data modeling, and aggregation for real-world database applications.</p>
+            <a href="https://www.credly.com/go/YyrkJFM3" target="_blank" class="btn">View Certificate</a>
+        </div>
+        <div class="cert-card">
+            <h3>Data Visualization & Exploration</h3>
+            <p>Gained skills in exploring and visualizing datasets, building meaningful charts and dashboards for actionable insights.</p>
+            <a href="https://uniathena.com/verify/certificate?certID=1755-4572-6121" target="_blank" class="btn">View Certificate</a>
+        </div>
+    </div>
+</section>
+
+
+
+    <section class="contact" id="contact">
+        <h2>Get In Touch</h2>
+        <form method="POST" action="/send_message">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <input type="text" name="subject" placeholder="Subject (Optional)">
+            <textarea name="message" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        <div class="contact-section">
+    <div class="contact-details">
+        <p><span class="contact-icon"><i class="fas fa-phone-alt"></i></span><span class="contact-text">+91 8072590347</span></p>
+        <p><span class="contact-icon"><i class="fas fa-envelope"></i></span><span class="contact-text">ashwinsj4@gmail.com</span></p>
+        <p><span class="contact-icon"><i class="fas fa-map-marker-alt"></i></span><span class="contact-text">Chennai, India</span></p>
+    </div>
+
+    <div class="contact-socials">
+        <a href="{{ linkedin_url }}" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="{{ github_url }}" target="_blank"><i class="fab fa-github"></i></a>
+    </div>
+</div>
+
+        
+    </section>
+
+   <footer>
+    <p>&copy; 2025 <span>Ashwin SJ</span> | All Rights Reserved</p>
+    <p class="dev-credit">Designed & Developed by <span>Ashwin SJ</span></p>
+</footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
